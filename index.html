@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WishMe - Birthday Surprise</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;padding:25px 15px;
+font-family:Arial,sans-serif;text-align:center;color:white;
+background:linear-gradient(135deg,#24104f,#7928a8,#ed639d);
+}
+.container{max-width:500px;margin:35px auto}
+h1{font-size:38px}
+.sub{color:#ffe5ff;margin-bottom:30px}
+.card{
+background:rgba(255,255,255,.15);
+border:1px solid #ffffff55;border-radius:22px;
+padding:25px;backdrop-filter:blur(12px);
+box-shadow:0 10px 35px #16052555
+}
+input,textarea,select{
+width:100%;padding:14px;margin:9px 0;
+border:0;border-radius:12px;font-size:16px
+}
+textarea{height:110px}
+button{
+border:0;border-radius:30px;padding:14px 22px;
+background:#ffcf55;color:#38204f;
+font-size:16px;font-weight:bold;cursor:pointer;margin:8px
+}
+.gift{font-size:90px;cursor:pointer;animation:bounce 1s infinite}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+.hidden{display:none}
+#message{white-space:pre-wrap;line-height:1.7}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.piece{position:absolute;top:-20px;font-size:22px;animation:fall 4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg)}}
+footer{margin-top:30px;font-size:13px}
+</style>
+</head>
+<body>
+<div id="confetti"></div>
+<div class="container">
+
+<div id="creator">
+<h1>🎂 WishMe</h1>
+<p class="sub">Make Someone's Birthday Magical! ❤️</p>
+<div class="card">
+<h2>Create Birthday Surprise 🎁</h2>
+<input id="name" placeholder="Birthday person's name">
+<input id="sender" placeholder="Your name">
+<textarea id="msg" placeholder="Write your birthday wishes..."></textarea>
+<select id="theme">
+<option value="classic">🎂 Classic Birthday</option>
+<option value="friend">❤️ Best Friend</option>
+<option value="special">💖 Special Birthday</option>
+</select>
+<button onclick="createWish()">Create Birthday Wish ✨</button>
+</div>
+</div>
+
+<div id="surprise" class="hidden">
+<h1>🎉 Hey <span id="person"></span>!</h1>
+<p class="sub">Someone has a special surprise for you!</p>
+<div class="card">
+<div id="gift" class="gift" onclick="openGift()">🎁</div>
+<p id="instruction">Tap the gift to open your surprise!</p>
+<div id="result" class="hidden">
+<h1>🎂 Happy Birthday!</h1>
+<div style="font-size:75px">🎂</div>
+<h2 id="birthdayName"></h2>
+<p id="message"></p>
+<p id="from"></p>
+<h2>🎈🎉❤️🎊</h2>
+</div>
+</div>
+<button onclick="shareWish()">Share This Wish 🔗</button>
+</div>
+<footer>Made with ❤️ using WishMe</footer>
+</div>
+
+<script>
+let wish={};
+
+function createWish(){
+const name=document.getElementById('name').value.trim();
+const sender=document.getElementById('sender').value.trim();
+const msg=document.getElementById('msg').value.trim();
+const theme=document.getElementById('theme').value;
+
+if(!name||!msg){
+alert("Please enter a name and birthday message!");
+return;
+}
+
+wish={name,sender,msg,theme};
+const params=new URLSearchParams(wish);
+history.replaceState({},'',location.pathname+'?'+params.toString());
+showSurprise(wish);
+}
+
+function showSurprise(data){
+wish=data;
+document.getElementById('creator').classList.add('hidden');
+document.getElementById('surprise').classList.remove('hidden');
+document.getElementById('person').textContent=data.name;
+document.getElementById('birthdayName').textContent=data.name;
+document.getElementById('message').textContent=data.msg;
+document.getElementById('from').textContent=
+data.sender?"With love, "+data.sender+" ❤️":"With lots of love ❤️";
+
+if(data.theme==="friend"){
+document.body.style.background="linear-gradient(135deg,#164e63,#2563eb,#9333ea)";
+}else if(data.theme==="special"){
+document.body.style.background="linear-gradient(135deg,#7f1d4e,#be185d,#7c3aed)";
+}
+}
+
+function openGift(){
+document.getElementById('gift').classList.add('hidden');
+document.getElementById('instruction').classList.add('hidden');
+document.getElementById('result').classList.remove('hidden');
+celebrate();
+}
+
+function celebrate(){
+const emojis=['🎉','🎊','❤️','⭐','🎈','✨'];
+const area=document.getElementById('confetti');
+for(let i=0;i<55;i++){
+let p=document.createElement('span');
+p.className='piece';
+p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+p.style.left=Math.random()*100+'%';
+p.style.animationDelay=Math.random()*2+'s';
+area.appendChild(p);
+setTimeout(()=>p.remove(),6000);
+}
+}
+
+function shareWish(){
+const url=location.href;
+if(navigator.share){
+navigator.share({title:'Birthday Surprise ❤️',text:'I made a birthday surprise for you!',url});
+}else{
+navigator.clipboard.writeText(url).then(()=>alert('Link copied! ❤️'));
+}
+}
+
+const params=new URLSearchParams(location.search);
+if(params.has('name')){
+showSurprise({
+name:params.get('name')||'Friend',
+sender:params.get('sender')||'',
+msg:params.get('msg')||'Happy Birthday! ❤️',
+theme:params.get('theme')||'classic'
+});
+}
+</script>
+</body>
+</html>

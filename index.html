@@ -113,6 +113,7 @@ footer{text-align:center;border-top:1px solid #ffffff20;padding:25px;color:#bcae
       <div class="actions">
         <button class="btn secondary" type="button" onclick="shareWish()">Share Wish ↗</button>
         <button class="btn secondary" type="button" onclick="copyLink()">Copy Link</button>
+        <button class="btn secondary" type="button" onclick="resetForm()">＋ Create New Wish</button>
         <button id="musicBtn" class="btn secondary" type="button" onclick="toggleMusic()">▶ Play Music</button>
       </div>
       <p class="small">Made with love using WishMe ✨</p>
@@ -177,6 +178,9 @@ function createWish(){
 }
 function showWish(data){
   currentWish = data;
+  document.getElementById("gift").style.display = "inline-block";
+  document.getElementById("giftHint").style.display = "block";
+  document.getElementById("birthdayContent").style.display = "none";
   document.getElementById("creator").style.display = "none";
   document.getElementById("surprise").style.display = "block";
   document.getElementById("previewName").textContent = data.name;
@@ -240,6 +244,7 @@ function resetForm(){
   document.getElementById("photo").value = "";
   document.getElementById("photoPreview").style.display = "none";
   document.getElementById("surprisePhoto").style.display = "none";
+  document.getElementById("surprisePhoto").removeAttribute("src");
   document.getElementById("surprise").style.display = "none";
   document.getElementById("creator").style.display = "block";
   document.getElementById("gift").style.display = "inline-block";

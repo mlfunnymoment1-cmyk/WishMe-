@@ -24,6 +24,64 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .result{display:none;text-align:center}.result.show{display:block;animation:rise .5s ease}.sharebox{display:flex;gap:8px;margin:16px 0}.sharebox input{min-width:0}.preview{background:linear-gradient(135deg,#43204d,#1b2851);border-radius:20px;padding:28px 18px;margin:15px 0}.preview .cake{font-size:68px;animation:bob 2.5s infinite}.preview h2{font-size:30px;margin:8px}.preview p{color:#f3dff4}.footer{text-align:center;color:#988ba8;font-size:12px;margin-top:24px}
 @keyframes float{50%{transform:translateY(-9px) rotate(4deg)}}@keyframes bob{50%{transform:translateY(-8px)}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.choices{grid-template-columns:repeat(3,1fr)}.sharebox{flex-direction:column}.thumbs{grid-template-columns:repeat(3,1fr)}}
+
+/* Recipient experience: animated, full-page birthday reveal */
+.birthdayExperience{position:relative;isolation:isolate;overflow:hidden;margin:-clamp(18px,4vw,30px);padding:0 18px 20px;background:radial-gradient(ellipse at 50% 0%,#68417d 0,#302044 34%,#171126 78%);border-radius:24px;min-height:80vh}
+.birthdayExperience:before,.birthdayExperience:after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff18;border-radius:50%;width:340px;height:340px;top:160px;left:-210px;animation:orbit 18s linear infinite}
+.birthdayExperience:after{width:440px;height:440px;left:auto;right:-300px;top:380px;animation-direction:reverse}
+.wishTop{display:flex;justify-content:space-between;align-items:center;padding:22px 4px;border-bottom:1px solid #ffffff18}
+.wishLogo{font-size:23px;font-weight:900;letter-spacing:.3px}.wishLogo span{color:#ff9fc9}
+.wishTag{font-size:11px;color:#d9c7e6;border:1px solid #ffffff25;border-radius:99px;padding:7px 10px}
+.wishCover{text-align:center;min-height:490px;padding:60px 8px 54px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.coverEyebrow,.miniKicker,.letterTop{letter-spacing:3px;font-size:10px;font-weight:800;color:#f5b6d4}
+.coverCake{font-size:92px;filter:drop-shadow(0 12px 22px #0005);animation:cakeFloat 3s ease-in-out infinite;margin:20px 0 8px}
+.coverStars{color:#ffdb9c;letter-spacing:8px;margin:4px 0 12px;animation:twinkle 2s infinite}
+.wishCover h1{font-size:clamp(34px,8vw,60px);line-height:1.1;margin:8px 0 12px;background:linear-gradient(100deg,#fff,#ffc4dc,#e1d2ff);color:transparent;background-clip:text}
+.coverSub{color:#e2d4ec;font-size:15px;margin:0 0 28px}
+.openSurprise{background:linear-gradient(110deg,#ff9fc9,#d6b8ff);color:#27172f;border-radius:999px;padding:15px 26px;font-weight:850;box-shadow:0 10px 30px #e89acb38;transition:transform .2s,box-shadow .2s}
+.openSurprise:active{transform:scale(.97)}.openSurprise span{margin-left:8px}
+.openSurprise:disabled{opacity:.85}
+.coverHint{font-size:11px;color:#bba9cb;margin-top:18px}
+.floatingDecor{position:absolute;inset:90px 0 auto;height:420px;pointer-events:none;overflow:hidden}
+.floatingDecor span{position:absolute;font-size:23px;opacity:.65;animation:drift 8s ease-in-out infinite}
+.floatingDecor span:nth-child(1){left:8%;top:35px}.floatingDecor span:nth-child(2){right:9%;top:100px;animation-delay:-2s}.floatingDecor span:nth-child(3){left:14%;top:260px;animation-delay:-4s}.floatingDecor span:nth-child(4){right:12%;top:300px;animation-delay:-1s}.floatingDecor span:nth-child(5){left:48%;top:10px;animation-delay:-3s}.floatingDecor span:nth-child(6){right:30%;top:370px;animation-delay:-5s}
+.wishContent{max-width:720px;margin:0 auto;padding:15px 0 30px;opacity:0;transform:translateY(28px);max-height:0;overflow:hidden;transition:opacity .8s ease,transform .8s ease,max-height 1.3s ease}
+.wishContent.revealed{opacity:1;transform:none;max-height:6000px;overflow:visible}
+.sectionOrnament{text-align:center;color:#ffb7d5;font-size:22px;margin:10px 0 18px}
+.wishContent>.miniKicker{text-align:center}
+.wishHeading{text-align:center;font-size:clamp(27px,6vw,42px);margin:10px 0;color:#fff0f8}
+.wishIntro{text-align:center;color:#d7c8e2;line-height:1.9;max-width:520px;margin:0 auto}
+.wishDivider{display:flex;align-items:center;gap:12px;max-width:240px;margin:25px auto;color:#ff9fc9}.wishDivider:before,.wishDivider:after{content:"";height:1px;flex:1;background:#ffffff35}
+.wishDate,.wishAge{width:max-content;max-width:100%;margin:10px auto;text-align:center;background:#ffffff10;border:1px solid #ffffff20;padding:9px 16px;border-radius:99px;color:#f6d9e9;font-size:13px}
+.messageBalloons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:30px 0}
+.balloonMessage{text-align:center;background:#ffffff0b;border:1px solid #ffffff18;border-radius:16px;padding:14px 9px;min-width:0}
+.balloonEmoji{display:block;font-size:30px;animation:balloonBob 3s ease-in-out infinite}.balloonMessage:nth-child(2) .balloonEmoji{animation-delay:-1s}.balloonMessage:nth-child(3) .balloonEmoji{animation-delay:-2s}
+.balloonMessage p{font-size:13px;line-height:1.55;color:#f4e7f2;margin:8px 0 0;overflow-wrap:anywhere}
+.letterCard{position:relative;margin:28px auto;padding:28px 24px;background:linear-gradient(145deg,#fff5f8,#f3e8ff);color:#4a3450;border-radius:18px;max-width:620px;box-shadow:0 18px 55px #0003;transform:rotate(-.4deg)}
+.letterTop{text-align:center;color:#a45d8a}.letterIcon{text-align:center;font-size:36px;margin:12px}
+.letterText{white-space:pre-wrap;line-height:1.95;font-size:15px;color:#513c56;text-align:left;overflow-wrap:anywhere}
+.letterSign{text-align:right;color:#9c5d87;font-weight:800;margin-top:20px}
+.memorySection{text-align:center;margin:48px 0 30px}.memoryHeading{font-size:clamp(25px,5vw,36px);margin:8px 0}.memorySub{color:#cbbbd7;font-size:13px}
+.memoryGallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:22px}
+.memoryPhoto{margin:0;padding:8px;background:#fff8;border-radius:14px;box-shadow:0 12px 30px #0003;transform:rotate(-1deg);transition:transform .3s}
+.memoryPhoto:nth-child(even){transform:rotate(1.2deg);margin-top:18px}
+.memoryPhoto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:9px;background:#e7dce9}
+.memoryPhoto figcaption{font-family:Georgia,serif;color:#76536f;font-size:12px;padding:9px 3px 3px}
+.photoUnavailable{color:#76536f;padding:24px}
+.finalWish{text-align:center;padding:35px 12px 24px;border-top:1px solid #ffffff20;margin-top:38px}
+.finalSpark{font-size:30px;animation:twinkle 2s infinite}.finalWish h2{font-size:clamp(24px,5vw,34px);color:#ffd4e7;margin:14px 0}
+.finalWish p{color:#d6c7e1;line-height:1.8}.finalHearts{color:#ff9fc9;letter-spacing:8px;font-size:22px;margin-top:18px}
+.wishFooter{text-align:center;color:#b5a4c5;font-size:11px;padding:20px 0 5px}.wishFooter b{color:#ffadd0}
+.loadingWish,.wishError{text-align:center;padding:70px 12px}.loadingIcon{font-size:60px;animation:cakeFloat 1.5s infinite}
+@keyframes cakeFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
+@keyframes balloonBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-24px) rotate(10deg)}}
+@keyframes twinkle{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.birthdayExperience.celebrating .coverCake{animation:cakeFloat 1.2s ease-in-out infinite}
+@media(max-width:560px){.birthdayExperience{margin:-18px;padding:0 13px 18px;border-radius:20px}.wishCover{min-height:430px;padding:45px 4px}.coverCake{font-size:78px}.messageBalloons{grid-template-columns:1fr;gap:8px}.balloonMessage{display:flex;align-items:center;text-align:left;gap:12px;padding:10px 14px}.balloonMessage p{margin:0}.balloonEmoji{font-size:26px}.memoryGallery{gap:9px}.memoryPhoto{padding:5px}.letterCard{padding:23px 18px}.wishTag{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.birthdayExperience *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
@@ -35,8 +93,8 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 <section class="step active">
 <h2>🎁 Who is celebrating?</h2><p class="hint">Tell us a little about the birthday person.</p>
 <div class="grid">
-<div class="field"><label for="recipient">Birthday person's name *</label><input id="recipient" maxlength="70" placeholder="e.g. Rinta" required></div>
-<div class="field"><label for="sender">Your name</label><input id="sender" maxlength="70" placeholder="From..."></div>
+<div class="field"><label for="recipient">Birthday person's name *</label><input id="recipient" maxlength="70" value="Lamiya" placeholder="Birthday person name" required></div>
+<div class="field"><label for="sender">Your name</label><input id="sender" maxlength="70" value="Mizan" placeholder="Your name"></div>
 <div class="field"><label for="age">Age (optional)</label><input id="age" maxlength="12" placeholder="e.g. 20"></div>
 <div class="field"><label for="birthday">Birthday date (optional)</label><input id="birthday" type="date"></div>
 </div></section>
@@ -137,15 +195,102 @@ function showResult(wish,url){
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('shareUrl').value);$('shareStatus').textContent='Link copied! Share it with the birthday person.';}catch{$('shareUrl').select();document.execCommand('copy');$('shareStatus').textContent='Link copied!';}});
 $('newWish').addEventListener('click',()=>location.href=location.pathname);
 async function loadShared(id){
- $('creator').style.display='none';$('result').classList.add('show');$('result').innerHTML='<div style="font-size:40px">🎁</div><h2>Opening your surprise...</h2>';
+ $('creator').style.display='none';
+ $('result').classList.add('show');
+ $('result').innerHTML='<div class="loadingWish"><div class="loadingIcon">🎁</div><h2>একটি সুন্দর সারপ্রাইজ আসছে...</h2><p>তোমার জন্য ভালোবাসা দিয়ে তৈরি</p></div>';
  const {data,error}=await db.rpc('get_wish',{wish_id:id});
- if(error||!data||!data.length){$('result').innerHTML='<h2>Wish not found</h2><p>This link may be incorrect or unavailable.</p>';return;}
- const w=data[0];$('result').innerHTML='<div style="font-size:42px">🎉✨🎉</div><h2>Your birthday surprise!</h2><div class="preview"><div class="cake" id="resultCake"></div><h2 id="resultName"></h2><p id="resultMessage"></p><div id="resultPhotos" class="thumbs"></div><p id="resultLetter"></p></div>';
- $('resultCake').textContent=w.cake||'🎂';$('resultName').textContent='Happy Birthday, '+w.recipient+'!';
- $('resultMessage').textContent=w.sender?'A special wish from '+w.sender+'.':'A special birthday surprise for you!';
- $('resultLetter').textContent=w.letter||'Wishing you a beautiful day full of happiness!';
- (w.photo_paths||[]).forEach(src=>{const img=document.createElement('img');img.src=src;img.alt='Birthday memory';$('resultPhotos').appendChild(img);});
- if(w.balloons?.length){const p=document.createElement('p');p.textContent=w.balloons.join('  ✦  ');$('result').querySelector('.preview').appendChild(p);}
+ if(error||!data||!data.length){
+  $('result').innerHTML='<div class="wishError"><div>🥺</div><h2>Wish খুঁজে পাওয়া যায়নি</h2><p>লিংকটি সঠিক কি না আবার দেখে নাও।</p></div>';
+  return;
+ }
+ const w=data[0];
+ const photos=Array.isArray(w.photo_paths)?w.photo_paths:[];
+ const balloons=Array.isArray(w.balloons)?w.balloons:[];
+ const dateText=w.birthday?new Date(w.birthday+'T00:00:00').toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}):'';
+ $('result').innerHTML=`
+ <article class="birthdayExperience">
+   <div class="ambientGlow"></div>
+   <div class="floatingDecor" aria-hidden="true">
+     <span>✨</span><span>💗</span><span>🎈</span><span>🌸</span><span>⭐</span><span>🎊</span>
+   </div>
+   <header class="wishTop"><div class="wishLogo">Wish<span>Me</span> ✦</div><div class="wishTag">A surprise made with love</div></header>
+   <section class="wishCover">
+     <div class="coverEyebrow">A SPECIAL DAY FOR YOU</div>
+     <div class="coverCake" id="coverCake">${escapeHtml(w.cake||'🎂')}</div>
+     <div class="coverStars">✦　✧　✦</div>
+     <h1 id="coverTitle"></h1>
+     <p class="coverSub" id="coverSub"></p>
+     <button class="openSurprise" id="openSurprise" type="button">Open your surprise <span>♡</span></button>
+     <div class="coverHint">একটি ছোট্ট সারপ্রাইজ, শুধু তোমার জন্য</div>
+   </section>
+   <section class="wishContent" id="wishContent" aria-hidden="true">
+     <div class="sectionOrnament">✦ ✧ ✦</div>
+     <p class="miniKicker">TODAY IS ALL ABOUT YOU</p>
+     <h2 class="wishHeading" id="wishHeading"></h2>
+     <p class="wishIntro" id="wishIntro"></p>
+     <div class="wishDivider"><span>♡</span></div>
+     ${dateText?`<div class="wishDate">🗓️ ${escapeHtml(dateText)}</div>`:''}
+     ${w.age?`<div class="wishAge">Chapter ${escapeHtml(w.age)} ✨</div>`:''}
+     ${balloons.length?`<div class="messageBalloons" id="messageBalloons"></div>`:''}
+     <div class="letterCard">
+       <div class="letterTop">A LETTER FOR YOU</div>
+       <div class="letterIcon">💌</div>
+       <p class="letterText" id="letterText"></p>
+       <div class="letterSign" id="letterSign"></div>
+     </div>
+     ${photos.length?`
+       <section class="memorySection">
+         <p class="miniKicker">LITTLE MOMENTS, BIG MEMORIES</p>
+         <h2 class="memoryHeading">Our Beautiful Memories</h2>
+         <p class="memorySub">কিছু সুন্দর মুহূর্ত, যত্ন করে রাখা তোমার জন্য</p>
+         <div class="memoryGallery" id="memoryGallery"></div>
+       </section>`:''}
+     <div class="finalWish">
+       <div class="finalSpark">✨ 🎉 ✨</div>
+       <h2>Keep shining, ${escapeHtml(w.recipient||'') }!</h2>
+       <p>তোমার প্রতিটি দিন হোক আনন্দ, ভালোবাসা আর সুন্দর মুহূর্তে ভরা।</p>
+       <div class="finalHearts">♡　♡　♡</div>
+     </div>
+   </section>
+   <footer class="wishFooter">Made with love · <b>WishMe</b></footer>
+ </article>`;
+ const safeName=w.recipient||'Someone special';
+ $('coverTitle').textContent='Happy Birthday, '+safeName+'!';
+ $('coverSub').textContent=w.sender?'A little surprise from '+w.sender:'A little surprise made just for you';
+ $('wishHeading').textContent='শুভ জন্মদিন, '+safeName+'!';
+ $('wishIntro').textContent='আজকের দিনটা তোমার মতোই সুন্দর হোক। অনেক অনেক শুভেচ্ছা ও ভালোবাসা রইল।';
+ $('letterText').textContent=w.letter||'Wishing you a beautiful day full of happiness, laughter and unforgettable memories. Keep smiling always!';
+ $('letterSign').textContent='With love, '+(w.sender||'Someone who cares');
+ if(balloons.length){
+  const holder=$('messageBalloons');
+  balloons.forEach((msg,i)=>{
+   const item=document.createElement('div');item.className='balloonMessage';
+   const balloon=document.createElement('span');balloon.className='balloonEmoji';balloon.textContent=['🎈','🎈','🎈'][i%3];
+   const text=document.createElement('p');text.textContent=msg;
+   item.append(balloon,text);holder.appendChild(item);
+  });
+ }
+ if(photos.length){
+  const gallery=$('memoryGallery');
+  photos.forEach((src,i)=>{
+   const figure=document.createElement('figure');figure.className='memoryPhoto';
+   const img=document.createElement('img');img.src=src;img.alt='Birthday memory '+(i+1);img.loading='lazy';
+   img.addEventListener('error',()=>{figure.classList.add('photoUnavailable');figure.textContent='ছবিটি লোড করা যায়নি';});
+   const caption=document.createElement('figcaption');caption.textContent='Memory '+String(i+1).padStart(2,'0');
+   figure.append(img,caption);gallery.appendChild(figure);
+  });
+ }
+ $('openSurprise').addEventListener('click',()=>{
+  $('wishContent').classList.add('revealed');
+  $('wishContent').setAttribute('aria-hidden','false');
+  $('openSurprise').textContent='Your surprise is open ♡';
+  $('openSurprise').disabled=true;
+  $('wishContent').scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelector('.birthdayExperience').classList.add('celebrating');
+ });
+}
+function escapeHtml(value){
+ return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
 const id=new URLSearchParams(location.search).get('id');
 if(id){loadShared(id);}else{showStep();}

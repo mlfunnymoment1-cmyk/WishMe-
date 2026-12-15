@@ -1,402 +1,313 @@
- 
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#160d32">
 <title>WishMe | Make Birthdays Magical</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
-
+:root{--bg:#100b23;--panel:#1d1538;--pink:#ff6fae;--gold:#ffd36e;--text:#fff;--muted:#c9bddf}
 *{box-sizing:border-box}
-body{
- margin:0;font-family:Poppins,Arial,sans-serif;
- background:#100b23;color:white;min-height:100vh;
- overflow-x:hidden;
-}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-header{
- display:flex;justify-content:space-between;align-items:center;
- padding:18px 7%;border-bottom:1px solid #ffffff15;
- background:#100b23;
-}
-.logo{font-size:25px;font-weight:800;color:#ffb9e5}
-.logo span{color:#bba5ff}
-.navbtn{
- background:#ffffff12;color:white;border:1px solid #ffffff25;
- padding:10px 16px;border-radius:25px
-}
-.hero{
- text-align:center;padding:65px 18px 45px;
- background:radial-gradient(ellipse at top,#58318a 0%,#21113e 48%,#100b23 85%);
-}
-.tag{
- display:inline-block;padding:8px 16px;border-radius:30px;
- background:#ffffff15;color:#ffcae9;font-size:12px;
- border:1px solid #ffffff25
-}
-.hero h1{font-size:clamp(38px,8vw,66px);line-height:1.15;margin:20px 0}
-.gradient{
- background:linear-gradient(90deg,#ff9edb,#bba5ff,#8ceaff);
- -webkit-background-clip:text;color:transparent
-}
-.hero p{color:#d3c6e9;max-width:550px;margin:15px auto 25px;line-height:1.8}
-.btn{
- border:0;padding:14px 24px;border-radius:30px;
- font-weight:700;background:linear-gradient(100deg,#ff8dca,#b39bff);
- color:#24113d;box-shadow:0 8px 25px #d06cbd35;
-}
+body{margin:0;font-family:Arial,sans-serif;color:var(--text);background:radial-gradient(circle at top,#38205d 0,#100b23 55%);min-height:100vh;overflow-x:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px max(5%,calc((100% - 1050px)/2));border-bottom:1px solid #ffffff20;background:#100b23aa}
+.logo{font-size:24px;font-weight:800}.logo span{color:var(--pink)}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0}
+.navbtn,.btn{border-radius:30px;padding:13px 20px;font-weight:700;color:#24102f;background:linear-gradient(100deg,#ff83b8,#ffd36e);box-shadow:0 8px 24px #0004}
+main{max-width:900px;margin:auto;padding:30px 16px 60px}
+.hero{text-align:center;padding:42px 12px 28px}
+.tag{display:inline-block;border:1px solid #ffffff30;border-radius:30px;padding:8px 14px;color:#ffd7e9;font-size:13px}
+h1{font-size:clamp(32px,7vw,56px);line-height:1.12;margin:18px 0 12px}
+.gradient{background:linear-gradient(90deg,#ff9ac8,#ffe08b);color:transparent;background-clip:text}
+.hero p,.muted{color:var(--muted);line-height:1.65}
+.panel{background:#ffffff0d;border:1px solid #ffffff20;border-radius:22px;padding:22px;margin:18px 0;box-shadow:0 18px 45px #0003}
+h2{margin:0 0 8px;font-size:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;color:#e6d9f5;margin:14px 0 7px}
+input,textarea{width:100%;border:1px solid #ffffff25;background:#100b23;color:white;border-radius:12px;padding:13px;outline:none}
+input:focus,textarea:focus{border-color:var(--pink)}
+textarea{min-height:105px;resize:vertical}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.theme{padding:15px 8px;text-align:center;border-radius:14px;border:1px solid #ffffff25;background:#ffffff0b;color:white}
+.theme.active{border:2px solid var(--pink);background:#ff6fae22}
+.theme b{display:block;margin-top:7px}
+.upload{padding:18px;border:1px dashed #ffffff55;border-radius:15px;text-align:center;background:#ffffff08}
+#photoPreview{display:none;max-width:140px;max-height:140px;object-fit:cover;border-radius:16px;margin:12px auto 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
 .btn.secondary{background:#ffffff12;color:white;border:1px solid #ffffff30;box-shadow:none}
-.btn:active{transform:scale(.97)}
-section{max-width:1050px;margin:auto;padding:38px 18px}
-.section-title{text-align:center;margin-bottom:25px}
-.section-title h2{font-size:29px;margin:8px}
-.section-title p{color:#bdb1d2;font-size:14px}
-.panel{
- background:#ffffff0b;border:1px solid #ffffff1b;
- padding:24px;border-radius:22px;
- box-shadow:0 15px 45px #0002
-}
-label{display:block;font-size:13px;color:#e5d9f5;margin:15px 0 7px}
-input,textarea,select{
- width:100%;padding:14px;border:1px solid #ffffff22;
- background:#1c1534;color:white;border-radius:12px;outline:none
-}
-input:focus,textarea:focus,select:focus{border-color:#d69be9}
-textarea{min-height:115px;resize:vertical}
-input::placeholder,textarea::placeholder{color:#988aa9}
-select option{background:#1c1534}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.theme{
- text-align:center;padding:17px 8px;border-radius:15px;
- background:#ffffff0b;border:1px solid #ffffff20;
- cursor:pointer;transition:.2s
-}
-.theme.active{border:2px solid #f29bd7;background:#d17acb20}
-.theme .emoji{font-size:30px}
-.theme strong{display:block;font-size:12px;margin-top:8px}
-.upload{
- border:1px dashed #ffffff55;border-radius:15px;
- padding:20px;text-align:center;background:#ffffff08
-}
-.upload input{border:0;background:transparent;padding:8px}
-#photoPreview{max-width:130px;max-height:130px;object-fit:cover;border-radius:18px;margin-top:10px}
-#creator{scroll-margin-top:20px}
-.result{
- max-width:520px;margin:25px auto;text-align:center;
- background:linear-gradient(150deg,#39205c,#211437);
- padding:25px;border:1px solid #ffffff25;border-radius:25px;
-}
-.gift{
- font-size:95px;cursor:pointer;display:inline-block;
- animation:bounce 1.2s infinite
-}
-@keyframes bounce{50%{transform:translateY(-13px) rotate(4deg)}}
-.hidden{display:none!important}
-.birthday-title{
- font-size:clamp(32px,8vw,48px);
- background:linear-gradient(90deg,#ff9bd9,#ffe9a5,#b9a5ff);
- -webkit-background-clip:text;color:transparent
-}
-#surpriseMessage{line-height:1.9;color:#f3e5ff;white-space:pre-wrap}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
-.confetti-piece{
- position:absolute;top:-20px;font-size:22px;
- animation:fall 4s linear forwards
-}
-@keyframes fall{to{transform:translateY(110vh) rotate(700deg)}}
-.floating{position:fixed;bottom:-50px;pointer-events:none;animation:up 8s linear forwards;z-index:0}
-@keyframes up{to{transform:translateY(-115vh) rotate(30deg);opacity:0}}
-.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
-footer{
- border-top:1px solid #ffffff15;padding:28px;text-align:center;
- color:#aa9cbe;font-size:12px;margin-top:35px
-}
-.small{font-size:12px;color:#ad9fbe;line-height:1.7}
-@media(max-width:600px){
- header{padding:15px 5%}
- .grid{grid-template-columns:1fr}
- .themes{gap:7px}
- .theme{padding:13px 4px}
- .theme strong{font-size:11px}
- section{padding:25px 14px}
- .panel{padding:18px}
-}
+.small{font-size:12px;color:#bcaed2;line-height:1.6}
+#surprise{display:none;text-align:center;scroll-margin-top:15px}
+.result{border-radius:24px;padding:28px 18px;background:linear-gradient(145deg,#39205c,#21143e);border:1px solid #ffffff30}
+.gift{font-size:88px;display:inline-block;cursor:pointer;animation:bounce 1.3s infinite}
+@keyframes bounce{50%{transform:translateY(-12px) rotate(4deg)}}
+#birthdayContent{display:none}
+.birthday-title{font-size:clamp(32px,7vw,48px);font-weight:900;background:linear-gradient(90deg,#ff9ac8,#ffe08b);color:transparent;background-clip:text;margin:14px 0}
+#surpriseMessage{white-space:pre-wrap;line-height:1.7;color:#f4eafa}
+#surprisePhoto{display:none;max-width:180px;max-height:180px;object-fit:cover;border-radius:18px;margin:15px auto}
+footer{text-align:center;border-top:1px solid #ffffff20;padding:25px;color:#bcaed2;font-size:12px}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.confetti-piece{position:absolute;top:-20px;animation:fall 3.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.float{position:fixed;bottom:-30px;pointer-events:none;animation:rise 8s linear forwards;z-index:0}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@media(max-width:600px){header{padding:14px 16px}.grid{grid-template-columns:1fr}.panel{padding:17px}.themes{gap:7px}.theme{font-size:13px;padding:12px 4px}.hero{padding-top:30px}}
 </style>
 </head>
 <body>
-
 <div id="confetti"></div>
-
 <header>
- <div class="logo">Wish<span>Me</span> ✨</div>
- <button class="navbtn" onclick="scrollToCreator()">Create Wish +</button>
+  <div class="logo">Wish<span>Me</span> ✨</div>
+  <button class="navbtn" type="button" onclick="scrollToCreator()">Create Wish</button>
 </header>
+<main>
+  <section class="hero">
+    <span class="tag">✨ YOUR PERSONAL BIRTHDAY SURPRISE MAKER</span>
+    <h1>Make Every Birthday <span class="gradient">Magical</span> 🎂</h1>
+    <p>Create a beautiful birthday surprise with a personal message, lovely themes and a gift reveal. Share your page with someone special.</p>
+    <button class="btn" type="button" onclick="scrollToCreator()">Create a Surprise 🎁</button>
+  </section>
 
-<div class="hero">
- <div class="tag">✨ YOUR PERSONAL BIRTHDAY SURPRISE MAKER</div>
- <h1>Make Every Birthday<br><span class="gradient">Unforgettable!</span> 🎂</h1>
- <p>Create magical birthday surprises with beautiful animations, personalized messages and special moments.</p>
- <button class="btn" onclick="scrollToCreator()">Create a Surprise 🎁</button>
-</div>
+  <section id="creator" class="panel">
+    <h2>Create Your Birthday Wish 💗</h2>
+    <p class="muted">Make a special surprise for someone you care about.</p>
+    <div class="grid">
+      <div><label for="personName">Birthday Person's Name *</label><input id="personName" maxlength="45" placeholder="Enter their name"></div>
+      <div><label for="senderName">Your Name</label><input id="senderName" maxlength="45" placeholder="Your name"></div>
+    </div>
+    <label for="wishMessage">Your Birthday Message *</label>
+    <textarea id="wishMessage" maxlength="500" placeholder="Write something special... ❤️"></textarea>
+    <label>Choose a Birthday Theme</label>
+    <div class="themes">
+      <button class="theme active" type="button" data-theme="classic" onclick="selectTheme('classic',this)">🎂<b>Classic</b></button>
+      <button class="theme" type="button" data-theme="friend" onclick="selectTheme('friend',this)">🥳<b>Best Friend</b></button>
+      <button class="theme" type="button" data-theme="special" onclick="selectTheme('special',this)">💖<b>Special</b></button>
+    </div>
+    <label for="photo">Upload a Photo (Optional)</label>
+    <div class="upload">
+      <input id="photo" type="file" accept="image/*" onchange="previewPhoto(event)">
+      <img id="photoPreview" alt="Selected photo preview">
+      <p class="small">Photo preview is shown on this device. It is not included in the share link.</p>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" onclick="createWish()">Create My Surprise ✨</button>
+      <button class="btn secondary" type="button" onclick="resetForm()">Reset</button>
+    </div>
+  </section>
 
-<section id="creator">
- <div class="section-title">
-  <h2>Create Your Birthday Wish 💖</h2>
-  <p>Make a special surprise for someone you care about.</p>
- </div>
-
- <div class="panel">
-  <div class="grid">
-   <div>
-    <label>Birthday Person's Name *</label>
-    <input id="personName" placeholder="Enter their name">
-   </div>
-   <div>
-    <label>Your Name</label>
-    <input id="senderName" placeholder="Your name">
-   </div>
-  </div>
-
-  <label>Your Birthday Message *</label>
-  <textarea id="wishMessage" placeholder="Write something special... ❤️"></textarea>
-
-  <label>Choose a Birthday Theme</label>
-  <div class="themes">
-   <div class="theme active" data-theme="classic" onclick="selectTheme(this)">
-    <div class="emoji">🎂</div><strong>Classic</strong>
-   </div>
-   <div class="theme" data-theme="friend" onclick="selectTheme(this)">
-    <div class="emoji">🫶</div><strong>Best Friend</strong>
-   </div>
-   <div class="theme" data-theme="special" onclick="selectTheme(this)">
-    <div class="emoji">💖</div><strong>Special</strong>
-   </div>
-  </div>
-
-  <label>Upload a Photo (Optional)</label>
-  <div class="upload">
-   <div>📸 Choose a birthday photo</div>
-   <input type="file" id="photo" accept="image/*" onchange="previewPhoto(event)">
-   <img id="photoPreview" class="hidden" alt="Photo preview">
-  </div>
-  <p class="small">Photo preview is available here. To show the photo in a shared link, online image storage will be needed.</p>
-
-  <div class="actions">
-   <button class="btn" onclick="createWish()">Create My Surprise ✨</button>
-   <button class="btn secondary" onclick="resetForm()">Reset</button>
-  </div>
- </div>
-</section>
-
-<section id="surprise" class="hidden">
- <div class="result">
-  <div class="tag">A LITTLE SURPRISE FOR YOU ❤️</div>
-  <h2>Hey <span id="previewName"></span>!</h2>
-  <p>Someone has made something special for you.</p>
-  <div id="gift" class="gift" onclick="openGift()">🎁</div>
-  <p id="giftHint">Tap the gift to open your surprise!</p>
-
-  <div id="birthdayContent" class="hidden">
-   <div class="birthday-title">Happy Birthday!</div>
-   <div style="font-size:75px">🎂</div>
-   <h2 id="finalName"></h2>
-   <p id="surpriseMessage"></p>
-   <p id="finalSender" class="gradient"></p>
-   <div style="font-size:35px">🎈 🎉 💖 🎊</div>
-  </div>
-
-  <div class="actions">
-   <button class="btn secondary" onclick="shareWish()">🔗 Share Wish</button>
-   <button class="btn secondary" onclick="copyLink()">Copy Link</button>
-   <button class="btn secondary" onclick="toggleMusic()" id="musicBtn">♫ Play Music</button>
-  </div>
-  <p class="small">Made with love using WishMe ✨</p>
- </div>
-</section>
-
-<footer>
- <div class="logo">WishMe ✨</div>
- Make Every Birthday Magical.<br><br>
- © 2026 WishMe. Made with ❤️
-</footer>
+  <section id="surprise">
+    <div class="result">
+      <div class="tag">A LITTLE SURPRISE FOR YOU ❤️</div>
+      <h2>Hey <span id="previewName">Friend</span>!</h2>
+      <p class="muted">Someone has made something special for you.</p>
+      <div id="gift" class="gift" role="button" tabindex="0" aria-label="Open birthday gift" onclick="openGift()">🎁</div>
+      <p id="giftHint" class="muted">Tap the gift to open your surprise!</p>
+      <div id="birthdayContent">
+        <div class="birthday-title">Happy Birthday!</div>
+        <div style="font-size:65px">🎂</div>
+        <img id="surprisePhoto" alt="Birthday photo">
+        <h2 id="finalName"></h2>
+        <p id="surpriseMessage"></p>
+        <p id="finalSender" class="muted"></p>
+        <div style="font-size:32px">🎈 🎉 💖 ✨</div>
+      </div>
+      <div class="actions">
+        <button class="btn secondary" type="button" onclick="shareWish()">Share Wish ↗</button>
+        <button class="btn secondary" type="button" onclick="copyLink()">Copy Link</button>
+        <button id="musicBtn" class="btn secondary" type="button" onclick="toggleMusic()">▶ Play Music</button>
+      </div>
+      <p class="small">Made with love using WishMe ✨</p>
+    </div>
+  </section>
+</main>
+<footer>WishMe ✨ · Make Every Birthday Magical · 2026</footer>
 
 <script>
-let selectedTheme="classic";
-let currentWish=null;
-let audioContext=null;
-let musicTimer=null;
-let musicPlaying=false;
-let photoData=null;
+"use strict";
+let selectedTheme = "classic";
+let currentWish = null;
+let photoData = "";
+let audioContext = null;
+let musicTimer = null;
+let musicPlaying = false;
 
 function scrollToCreator(){
- document.getElementById('creator').scrollIntoView({behavior:'smooth'});
+  document.getElementById("creator").scrollIntoView({behavior:"smooth"});
 }
-
-function selectTheme(el){
- document.querySelectorAll('.theme').forEach(x=>x.classList.remove('active'));
- el.classList.add('active');
- selectedTheme=el.dataset.theme;
+function selectTheme(theme, button){
+  selectedTheme = theme;
+  document.querySelectorAll(".theme").forEach(item => item.classList.remove("active"));
+  button.classList.add("active");
 }
-
 function previewPhoto(event){
- const file=event.target.files[0];
- if(!file)return;
- if(!file.type.startsWith('image/'))return alert('Please select an image.');
- if(file.size>5*1024*1024)return alert('Please choose an image smaller than 5 MB.');
- const reader=new FileReader();
- reader.onload=()=>{
-  photoData=reader.result;
-  const img=document.getElementById('photoPreview');
-  img.src=photoData;img.classList.remove('hidden');
- };
- reader.readAsDataURL(file);
-}
-
-function createWish(){
- const name=document.getElementById('personName').value.trim();
- const sender=document.getElementById('senderName').value.trim();
- const message=document.getElementById('wishMessage').value.trim();
-
- if(!name||!message){
-  alert('Please enter the birthday person's name and a message.');
-  return;
- }
-
- currentWish={name,sender,message,theme:selectedTheme};
- const params=new URLSearchParams(currentWish);
- const url=location.origin+location.pathname+'?'+params.toString();
- history.replaceState({},'',url);
-
- showWish(currentWish);
-}
-
-function showWish(data){
- currentWish=data;
- document.getElementById('creator').classList.add('hidden');
- document.getElementById('surprise').classList.remove('hidden');
- document.getElementById('previewName').textContent=data.name;
- document.getElementById('finalName').textContent=data.name;
- document.getElementById('surpriseMessage').textContent=data.message;
- document.getElementById('finalSender').textContent=data.sender?'With love, '+data.sender+' ❤️':'With lots of love ❤️';
-
- const backgrounds={
-  classic:'linear-gradient(135deg,#39205c,#211437)',
-  friend:'linear-gradient(135deg,#123c5c,#30206c)',
-  special:'linear-gradient(135deg,#70244f,#35164d)'
- };
- document.querySelector('.result').style.background=backgrounds[data.theme]||backgrounds.classic;
- window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function openGift(){
- document.getElementById('gift').classList.add('hidden');
- document.getElementById('giftHint').classList.add('hidden');
- document.getElementById('birthdayContent').classList.remove('hidden');
- celebrate();
-}
-
-function celebrate(){
- const emojis=['🎉','🎊','❤️','⭐','🎈','✨','💖'];
- const area=document.getElementById('confetti');
- for(let i=0;i<85;i++){
-  const p=document.createElement('span');
-  p.className='confetti-piece';
-  p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
-  p.style.left=Math.random()*100+'%';
-  p.style.animationDelay=Math.random()*2+'s';
-  area.appendChild(p);
-  setTimeout(()=>p.remove(),6500);
- }
-}
-
-function copyLink(){
- if(!currentWish)return;
- const url=location.href;
- if(navigator.clipboard&&window.isSecureContext){
-  navigator.clipboard.writeText(url).then(()=>alert('Birthday link copied! ❤️')).catch(()=>prompt('Copy your link:',url));
- }else{
-  prompt('Copy your birthday link:',url);
- }
-}
-
-function shareWish(){
- const url=location.href;
- if(navigator.share){
-  navigator.share({title:'Birthday Surprise 🎂',text:'I made a special birthday surprise for you! ❤️',url}).catch(()=>{});
- }else copyLink();
-}
-
-function resetForm(){
- document.getElementById('personName').value='';
- document.getElementById('senderName').value='';
- document.getElementById('wishMessage').value='';
- document.getElementById('photo').value='';
- document.getElementById('photoPreview').classList.add('hidden');
- photoData=null;
- document.querySelectorAll('.theme').forEach(x=>x.classList.remove('active'));
- document.querySelector('[data-theme="classic"]').classList.add('active');
- selectedTheme='classic';
-}
-
-function toggleMusic(){
- if(musicPlaying){
-  if(musicTimer)clearInterval(musicTimer);
-  musicTimer=null;musicPlaying=false;
-  if(audioContext)audioContext.suspend();
-  document.getElementById('musicBtn').textContent='♫ Play Music';
-  return;
- }
- try{
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC)return alert('Music is not supported in this browser.');
-  if(!audioContext)audioContext=new AC();
-  audioContext.resume();
-  musicPlaying=true;
-  document.getElementById('musicBtn').textContent='♫ Stop Music';
-  const notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,1046.5];
-  let i=0;
-  function playNote(){
-   if(!musicPlaying)return;
-   const osc=audioContext.createOscillator();
-   const gain=audioContext.createGain();
-   osc.type='sine';
-   osc.frequency.value=notes[i%notes.length];
-   gain.gain.setValueAtTime(.0001,audioContext.currentTime);
-   gain.gain.exponentialRampToValueAtTime(.08,audioContext.currentTime+.03);
-   gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.38);
-   osc.connect(gain);gain.connect(audioContext.destination);
-   osc.start();osc.stop(audioContext.currentTime+.4);
-   i++;
+  const file = event.target.files && event.target.files[0];
+  if(!file) return;
+  if(!file.type.startsWith("image/")){
+    alert("Please select an image file.");
+    event.target.value = "";
+    return;
   }
-  playNote();musicTimer=setInterval(playNote,450);
- }catch(e){alert('Could not start music.');}
+  if(file.size > 5 * 1024 * 1024){
+    alert("Please choose an image smaller than 5 MB.");
+    event.target.value = "";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    photoData = String(reader.result || "");
+    const img = document.getElementById("photoPreview");
+    img.src = photoData;
+    img.style.display = "block";
+  };
+  reader.onerror = () => alert("Could not read that image. Please try another one.");
+  reader.readAsDataURL(file);
 }
+function createWish(){
+  const name = document.getElementById("personName").value.trim();
+  const sender = document.getElementById("senderName").value.trim();
+  const message = document.getElementById("wishMessage").value.trim();
+  if(!name || !message){
+    alert("Please enter the birthday person's name and a message.");
+    return;
+  }
+  currentWish = {name, sender, message, theme:selectedTheme};
+  const params = new URLSearchParams(currentWish);
+  const url = location.origin + location.pathname + "?" + params.toString();
+  history.replaceState(null, "", url);
+  showWish(currentWish);
+}
+function showWish(data){
+  currentWish = data;
+  document.getElementById("creator").style.display = "none";
+  document.getElementById("surprise").style.display = "block";
+  document.getElementById("previewName").textContent = data.name;
+  document.getElementById("finalName").textContent = data.name;
+  document.getElementById("surpriseMessage").textContent = data.message;
+  document.getElementById("finalSender").textContent = data.sender ? "With love, " + data.sender + " ❤️" : "With lots of love ❤️";
+  const backgrounds = {
+    classic:"linear-gradient(135deg,#39205c,#21143f)",
+    friend:"linear-gradient(135deg,#123c5c,#30206c)",
+    special:"linear-gradient(135deg,#70244f,#35164d)"
+  };
+  document.querySelector(".result").style.background = backgrounds[data.theme] || backgrounds.classic;
+  const img = document.getElementById("surprisePhoto");
+  if(photoData){img.src=photoData;img.style.display="block";}
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function openGift(){
+  document.getElementById("gift").style.display = "none";
+  document.getElementById("giftHint").style.display = "none";
+  document.getElementById("birthdayContent").style.display = "block";
+  celebrate();
+}
+function celebrate(){
+  const area = document.getElementById("confetti");
+  const emojis = ["🎉","✨","💖","🎈","⭐","🥳"];
+  for(let i=0;i<55;i++){
+    const piece = document.createElement("span");
+    piece.className = "confetti-piece";
+    piece.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    piece.style.left = Math.random()*100 + "vw";
+    piece.style.animationDelay = Math.random()*1.5 + "s";
+    area.appendChild(piece);
+    setTimeout(()=>piece.remove(),5000);
+  }
+}
+function copyLink(){
+  if(!currentWish){alert("Create a birthday wish first.");return;}
+  const url = location.href;
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(url).then(()=>alert("Birthday link copied! ❤️")).catch(()=>prompt("Copy your birthday link:",url));
+  }else{
+    prompt("Copy your birthday link:",url);
+  }
+}
+function shareWish(){
+  if(!currentWish){alert("Create a birthday wish first.");return;}
+  const url = location.href;
+  if(navigator.share){
+    navigator.share({title:"Birthday Surprise 🎂",text:"I made a special birthday surprise for you! ❤️",url}).catch(()=>{});
+  }else{
+    copyLink();
+  }
+}
+function resetForm(){
+  stopMusic();
+  currentWish = null;
+  photoData = "";
+  document.getElementById("personName").value = "";
+  document.getElementById("senderName").value = "";
+  document.getElementById("wishMessage").value = "";
+  document.getElementById("photo").value = "";
+  document.getElementById("photoPreview").style.display = "none";
+  document.getElementById("surprisePhoto").style.display = "none";
+  document.getElementById("surprise").style.display = "none";
+  document.getElementById("creator").style.display = "block";
+  document.getElementById("gift").style.display = "inline-block";
+  document.getElementById("giftHint").style.display = "block";
+  document.getElementById("birthdayContent").style.display = "none";
+  selectedTheme = "classic";
+  document.querySelectorAll(".theme").forEach(item=>item.classList.toggle("active",item.dataset.theme==="classic"));
+  history.replaceState(null,"",location.pathname);
+  scrollToCreator();
+}
+function stopMusic(){
+  if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
+  if(audioContext && audioContext.state==="running") audioContext.suspend();
+  musicPlaying = false;
+  document.getElementById("musicBtn").textContent = "▶ Play Music";
+}
+function toggleMusic(){
+  if(musicPlaying){stopMusic();return;}
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC){alert("Music is not supported in this browser.");return;}
+    if(!audioContext) audioContext = new AC();
+    audioContext.resume();
+    musicPlaying = true;
+    document.getElementById("musicBtn").textContent = "■ Stop Music";
+    const notes = [523.25,659.25,783.99,659.25,587.33,698.46,783.99,1046.5];
+    let i = 0;
+    function playNote(){
+      if(!musicPlaying) return;
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.type = "sine";
+      osc.frequency.value = notes[i % notes.length];
+      gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.08,audioContext.currentTime+0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+0.38);
+      osc.connect(gain);gain.connect(audioContext.destination);
+      osc.start();osc.stop(audioContext.currentTime+0.4);
+      i++;
+    }
+    playNote();
+    musicTimer = setInterval(playNote,450);
+  }catch(error){alert("Could not start music in this browser.");stopMusic();}
+}
+function floatEmoji(){
+  const emojis=["🎈","💖","✨","⭐"];
+  const el=document.createElement("span");
+  el.className="float";
+  el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.left=Math.random()*95+"vw";
+  el.style.fontSize=(20+Math.random()*18)+"px";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),8000);
+}
+setInterval(floatEmoji,2200);
 
-function floatEmojis(){
- const emojis=['🎈','💖','✨','🎉'];
- const el=document.createElement('span');
- el.className='floating';
- el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
- el.style.left=Math.random()*95+'%';
- el.style.fontSize=(20+Math.random()*18)+'px';
- document.body.appendChild(el);
- setTimeout(()=>el.remove(),8000);
+function loadSharedWish(){
+  const params = new URLSearchParams(location.search);
+  if(params.has("name") && params.has("message")){
+    showWish({
+      name:params.get("name") || "Friend",
+      sender:params.get("sender") || "",
+      message:params.get("message") || "Wishing you a wonderful birthday! ❤️",
+      theme:params.get("theme") || "classic"
+    });
+  }
 }
-setInterval(floatEmojis,1800);
-
-const params=new URLSearchParams(location.search);
-if(params.has('name')){
- showWish({
-  name:params.get('name')||'Friend',
-  sender:params.get('sender')||'',
-  message:params.get('message')||'Wishing you a wonderful birthday! ❤️',
-  theme:params.get('theme')||'classic'
- });
-}
+loadSharedWish();
 </script>
 </body>
 </html>
